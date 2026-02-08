@@ -26,6 +26,13 @@ function formatTimeStamp(date) {
   }).format(date);
 }
 
+function createMatchId() {
+  if (typeof crypto !== "undefined" && crypto.randomUUID) {
+    return crypto.randomUUID();
+  }
+  return `match-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+}
+
 export default function Home() {
   const [players, setPlayers] = useState(DEFAULT_PLAYERS);
   const [newPlayer, setNewPlayer] = useState("");
@@ -118,7 +125,7 @@ export default function Home() {
 
     setHistory((prev) => [
       {
-        id: crypto.randomUUID(),
+        id: createMatchId(),
         playedAt: formatTimeStamp(new Date()),
         results,
       },
